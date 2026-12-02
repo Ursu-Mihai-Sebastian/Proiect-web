@@ -82,9 +82,12 @@ Aplicatia ruleaza la <http://127.0.0.1:5000>. Baza de date se creeaza automat in
 | Speaker | `speaker@techpulse.example`, `speaker2@techpulse.example` |
 | Participant | `student@techpulse.example`, `student2@techpulse.example` |
 
-**Rularea testelor:**
+**Rularea testelor** (cu mediul virtual `.venv` activat):
 
 ```bash
+# Windows:      .venv\Scripts\activate
+# Linux/macOS:  source .venv/bin/activate
+
 pytest -q
 ```
 
