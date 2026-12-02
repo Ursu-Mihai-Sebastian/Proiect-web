@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Eroare {{ code }}{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <p class="display-4 fw-bold text-secondary">{{ code }}</p>
+  <h1 class="h4">{{ message }}</h1>
+  <a class="btn btn-primary mt-3" href="{{ url_for('agenda.agenda') }}">Inapoi la agenda</a>
+</div>
+{% endblock %}

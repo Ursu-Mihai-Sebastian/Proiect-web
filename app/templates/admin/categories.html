@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Categorii{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Categorii tehnice</h1>
+<div class="row g-4">
+  <div class="col-12 col-lg-7">
+    <ul class="list-group">
+      {% for c in categories %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ c.name }}
+        <form method="post" action="{{ url_for('admin.delete_category', category_id=c.id) }}"
+              data-confirm="Stergi categoria {{ c.name }}?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-sm btn-outline-danger" aria-label="Sterge categoria {{ c.name }}">Sterge</button>
+        </form>
+      </li>
+      {% else %}
+      <li class="list-group-item">Nu exista categorii.</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="col-12 col-lg-5">
+    <form method="post" novalidate class="card card-body">
+      <h2 class="h5">Adauga categorie</h2>
+      {{ form.hidden_tag() }}
+      {{ field(form.name) }}
+      <div><button type="submit" class="btn btn-primary">Adauga</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}
