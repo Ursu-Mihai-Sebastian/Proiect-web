@@ -1,0 +1,29 @@
+:root {
+  --tp-ink: #111a2c;
+  --tp-accent: #8da7ff;
+}
+
+.bg-ink { background-color: var(--tp-ink); }
+.brand-accent { color: var(--tp-accent); }
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0.5rem;
+  z-index: 1000;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: #000;
+}
+
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #f5a623;
+  outline-offset: 2px;
+}
+
+.session-time { min-width: 4.5rem; }
+.session-card .badge.seats { font-size: 0.8rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

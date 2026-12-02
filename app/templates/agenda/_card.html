@@ -1,0 +1,19 @@
+{% set left = s.seats_left() %}
+<li class="card session-card" data-id="{{ s.id }}">
+  <div class="card-body d-flex flex-wrap gap-3 align-items-center">
+    <div class="session-time text-center">
+      <div class="fw-bold">{{ s.start_time.strftime('%H:%M') }}</div>
+      <div class="small text-secondary">{{ s.end_time.strftime('%H:%M') }}</div>
+      <div class="small text-secondary">{{ s.start_time.strftime('%d.%m') }}</div>
+    </div>
+    <div class="flex-grow-1">
+      <h3 class="h5 mb-1">{{ s.title }}</h3>
+      <p class="small text-secondary mb-2">{{ s.room.name }} · {{ s.category.name }} · {{ s.level_label }} · {{ s.speaker.full_name }}</p>
+      <span class="badge seats {{ 'text-bg-danger' if left == 0 else 'text-bg-light border' }}">
+        {{ 'Complet' if left == 0 else (left ~ (' loc liber' if left == 1 else ' locuri libere')) }}
+      </span>
+    </div>
+    <a class="btn btn-outline-primary" href="{{ url_for('agenda.session_detail', session_id=s.id) }}"
+       aria-label="Detalii despre {{ s.title }}">Detalii</a>
+  </div>
+</li>

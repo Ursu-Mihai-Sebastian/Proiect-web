@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Utilizatori{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Utilizatori si roluri</h1>
+<div class="table-responsive">
+  <table class="table align-middle">
+    <thead><tr><th scope="col">Nume</th><th scope="col">Email</th><th scope="col">Rol</th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.full_name }}</td>
+        <td>{{ u.email }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin.change_role', user_id=u.id) }}" class="d-flex gap-2">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="visually-hidden" for="role-{{ u.id }}">Rolul lui {{ u.full_name }}</label>
+            <select id="role-{{ u.id }}" name="role" class="form-select form-select-sm w-auto">
+              {% for value, label in form.role.choices %}
+              <option value="{{ value }}" {{ 'selected' if u.role == value }}>{{ label }}</option>
+              {% endfor %}
+            </select>
+            <button class="btn btn-sm btn-outline-primary">Salveaza</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
