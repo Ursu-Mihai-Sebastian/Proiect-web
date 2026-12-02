@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Agenda mea{% endblock %}
+{% block content %}
+<h1 class="h3">Agenda mea</h1>
+<p class="text-secondary">Sesiunile la care esti inscris.</p>
+<div id="schedule-msg" role="status" aria-live="polite"></div>
+
+{% if registrations %}
+<ul class="list-unstyled d-grid gap-3" id="my-list">
+  {% for r in registrations %}
+  {% set started = r.session.start_time <= now %}
+  <li class="card" data-id="{{ r.session.id }}">
+    <div class="card-body d-flex flex-wrap gap-3 align-items-center justify-content-between">
+      <div>
+        <h2 class="h5 mb-1"><a href="{{ url_for('agenda.session_detail', session_id=r.session.id) }}">{{ r.session.title }}</a></h2>
+        <p class="small text-secondary mb-0">{{ r.session.start_time.strftime('%d.%m.%Y · %H:%M') }} · {{ r.session.room.name }}</p>
+      </div>
+      {% if r.status == 'REGISTERED' and not started %}
+        <button class="btn btn-outline-danger cancel-btn" data-id="{{ r.session.id }}" data-title="{{ r.session.title }}">
+          Anuleaza rezervarea
+        </button>
+      {% else %}
+        <span class="badge text-bg-secondary">{{ 'Prezent' if r.status == 'ATTENDED' else 'In desfasurare' }}</span>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Nu ai nicio rezervare. <a href="{{ url_for('agenda.agenda') }}">Vezi agenda</a>.</p>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/my_schedule.js') }}"></script>
+{% endblock %}

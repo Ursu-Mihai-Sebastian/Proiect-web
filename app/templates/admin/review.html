@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, status_badge %}
+{% block title %}Analiza propunere{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{ url_for('proposals.admin_list') }}">Propuneri</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ p.title }}</li>
+  </ol>
+</nav>
+<div class="row g-4">
+  <article class="col-12 col-lg-6">
+    <h1 class="h3">{{ p.title }} {{ status_badge(p.status) }}</h1>
+    <dl class="row">
+      <dt class="col-sm-4">Speaker</dt><dd class="col-sm-8">{{ p.speaker.full_name }}</dd>
+      <dt class="col-sm-4">Categorie</dt><dd class="col-sm-8">{{ p.category.name }}</dd>
+      <dt class="col-sm-4">Nivel</dt><dd class="col-sm-8">{{ p.level_label }}</dd>
+      <dt class="col-sm-4">Durata</dt><dd class="col-sm-8">{{ p.duration_minutes }} minute</dd>
+      <dt class="col-sm-4">Disponibilitate</dt><dd class="col-sm-8">{{ p.preferred_schedule or '–' }}</dd>
+      <dt class="col-sm-4">Prerechizite</dt><dd class="col-sm-8">{{ p.prerequisites or '–' }}</dd>
+    </dl>
+    <h2 class="h6">Descriere</h2>
+    <p>{{ p.description }}</p>
+    {% if p.status == 'SCHEDULED' %}
+      <p class="alert alert-success">Programata: {{ p.start_time.strftime('%d.%m.%Y %H:%M') }}–{{ p.end_time.strftime('%H:%M') }}, {{ p.room.name }}.</p>
+    {% elif p.status == 'REJECTED' %}
+      <p class="alert alert-secondary">Respinsa: {{ p.rejection_reason }}</p>
+    {% endif %}
+  </article>
+
+  {% if p.status == 'PENDING' %}
+  <div class="col-12 col-lg-6 d-grid gap-3 align-content-start">
+    <form method="post" action="{{ url_for('proposals.admin_approve', session_id=p.id) }}" novalidate class="card card-body">
+      <h2 class="h5">Aproba si programeaza</h2>
+      {{ approve.hidden_tag() }}
+      {{ field(approve.room_id) }}
+      {{ field(approve.start_time, help="Ora de sfarsit se calculeaza din durata. Locurile se iau din capacitatea salii.") }}
+      <div><button type="submit" class="btn btn-success">Aproba si programeaza</button></div>
+    </form>
+    <form method="post" action="{{ url_for('proposals.admin_reject', session_id=p.id) }}" novalidate class="card card-body">
+      <h2 class="h5">Respinge</h2>
+      {{ reject.hidden_tag() }}
+      {{ field(reject.reason) }}
+      <div><button type="submit" class="btn btn-outline-danger">Respinge propunerea</button></div>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

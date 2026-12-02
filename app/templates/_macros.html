@@ -1,0 +1,18 @@
+{% macro field(f, help=None) %}
+  <div class="mb-3">
+    {{ f.label(class="form-label fw-semibold") }}{% if f.flags.required %} <span aria-hidden="true">*</span>{% endif %}
+    {% set attrs = {'class': ('form-select' if f.type == 'SelectField' else 'form-control') ~ (' is-invalid' if f.errors else '')} %}
+    {% set describedby = ((f.id ~ '-err ') if f.errors else '') ~ ((f.id ~ '-help') if help else '') %}
+    {% if describedby.strip() %}{% set _ = attrs.update({'aria-describedby': describedby.strip()}) %}{% endif %}
+    {% if f.errors %}{% set _ = attrs.update({'aria-invalid': 'true'}) %}{% endif %}
+    {{ f(**attrs) }}
+    {% if help %}<div id="{{ f.id }}-help" class="form-text">{{ help }}</div>{% endif %}
+    {% if f.errors %}<div id="{{ f.id }}-err" class="invalid-feedback d-block">{{ f.errors|join(' ') }}</div>{% endif %}
+  </div>
+{% endmacro %}
+
+{% macro status_badge(status) %}
+  {% set map = {'PENDING': ('warning', 'In asteptare'), 'SCHEDULED': ('success', 'Programata'), 'REJECTED': ('danger', 'Respinsa')} %}
+  {% set c, label = map.get(status, ('secondary', status)) %}
+  <span class="badge text-bg-{{ c }}">{{ label }}</span>
+{% endmacro %}

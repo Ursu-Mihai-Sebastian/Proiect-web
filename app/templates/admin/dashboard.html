@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Panou admin{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Panou de administrare</h1>
+<div class="row g-3 mb-4">
+  {% for label, value, url in [
+      ('Propuneri in asteptare', stats.pending, url_for('proposals.admin_list')),
+      ('Sesiuni programate', stats.scheduled, url_for('proposals.admin_list', status='SCHEDULED')),
+      ('Rezervari active', stats.registrations, None),
+      ('Utilizatori', stats.users, url_for('admin.users'))] %}
+  <div class="col-6 col-lg-3">
+    <div class="card card-body h-100">
+      <p class="display-6 fw-bold mb-0">{{ value }}</p>
+      {% if url %}<a href="{{ url }}">{{ label }}</a>{% else %}<span>{{ label }}</span>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<div class="d-flex flex-wrap gap-2">
+  <a class="btn btn-primary" href="{{ url_for('proposals.admin_list') }}">Analizeaza propunerile</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('admin.rooms') }}">Gestioneaza salile</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('admin.categories') }}">Gestioneaza categoriile</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('admin.users') }}">Roluri utilizatori</a>
+</div>
+{% endblock %}
